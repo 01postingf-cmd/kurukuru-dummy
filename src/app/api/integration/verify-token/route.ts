@@ -1,13 +1,13 @@
 // src/app/api/integration/verify-token/route.ts
 import { NextRequest, NextResponse } from 'next/server'
 
-const DUMMY_TOKEN = 'dummy-token-1234567890abcdef1234567890abcdef1234567890abcdef1234567890ab'
 const DUMMY_SHARE_TOKEN = 'dummy-share-token-abc123' // /shared/[token] のtoken部分
 
 export async function POST(request: NextRequest) {
   const { token } = await request.json()
 
-  if (token !== DUMMY_TOKEN) {
+  // dummy-token- で始まるトークンは全て有効とする（ダミー実装）
+  if (!token || !token.startsWith('dummy-token-')) {
     return NextResponse.json({
       success: false,
       error: 'TOKEN_INVALID'
